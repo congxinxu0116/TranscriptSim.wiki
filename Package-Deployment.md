@@ -29,15 +29,20 @@
   - I was able to use the method suggested above to get it working on my Windows machine. 
 
 ## How to re-deploy the updated repository to Test PyPi or PyPi? I am getting an error about `File Already Exists`.
-- Remove all files in the `\dist` folder
-- Update the version number in `setup.py`
-- (Optional) Update the installation instruction in README.md if the installation is written based on a specific version.
-- Commit you updates to GitHub 
-- Deploy from command line using this line
+1. Update package version in `setup.cfg`. For example, change `0.0.6` to `0.0.7`.
+2. Copy the code below to command line, update the file path and run. This removed all files in the `dist` folder
 ```
-python -m twine upload --repository testpypi dist/*
+rm C:\path_to_repo\GitHub\TranscriptSim\dist\*
 ```
-- Enter username and password
+3. Rebuild the package by running this line
+```
+python -m build
+```
+4. Upload updated package to PyPi by runnig this line
+```
+twine upload dist/*
+```
+5. Enter username and password
   - Useranme: `__token__`
   - Password: Your API Token
 - Check the URL provided within command line to see if the new version is successfully deployed.
