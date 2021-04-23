@@ -3,6 +3,7 @@
 - Version: 0.0.4
 
 # Step by Step Deployment:
+- Clone this repo on your local machine
 - Create a folder called `dist` on your local machine like this:
 ```
 .
